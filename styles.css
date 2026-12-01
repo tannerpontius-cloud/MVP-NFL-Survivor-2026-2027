@@ -747,3 +747,52 @@ footer {
     padding: 12px 14px;
   }
 }
+/* Week 13 hero alert */
+.hero-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto 28px;
+  padding: 10px 22px 10px 10px;
+  border: 1.5px solid #FFD600;
+  border-radius: 999px;
+  background: rgba(255, 214, 0, 0.08);
+  color: #FBF9FF;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+.hero-alert-tag {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFD600;
+  color: #0A0614;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .hero-alert {
+    border-radius: 16px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}
+
+/* Bold reminder text under How it works */
+.rules-reminder strong {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* Crossed-out old threshold in Step 02 pill */
+.threshold-was {
+  opacity: 0.55;
+  margin-right: 4px;
+}
