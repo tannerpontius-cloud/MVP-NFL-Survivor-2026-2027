@@ -45,6 +45,7 @@ const fromBase = (path) => `${appBaseUrl}${path.replace(/^\/+/, "")}`;
         rushing, or receiving. Choose correctly and you live to pick again. Miss and you're done. Once
         you've selected a QB, that QB is off the board for you for the rest of the season.
       </p>
+      <p class="hero-alert"><span class="hero-alert-tag">Week 13</span> The bar is raised: your QB now needs more than 2.5 combined TDs to survive.</p>
       <div class="hero-stats">
         <div class="hero-stat">
           <span class="value" id="current-week-stat">—</span>
@@ -72,7 +73,7 @@ const fromBase = (path) => `${appBaseUrl}${path.replace(/^\/+/, "")}`;
       <div class="section-head">
         <h2>How it works</h2>
         <p>Four rules. No exceptions. Get your pick in before kickoff.</p>
-<p class="rules-reminder"><span class="rules-reminder-tag">Reminder</span> In Week 13, the challenge is raised and you must pick a QB to score more than 2.5 combined touchdowns.</p>
+        <p class="rules-reminder"><span class="rules-reminder-tag">Reminder</span> <strong>In Week 13, the challenge is raised and you must pick a QB to score more than 2.5 combined touchdowns.</strong></p>
       </div>
       <div class="rules-grid">
         <div class="rule-card" tabindex="0">
@@ -84,7 +85,7 @@ const fromBase = (path) => `${appBaseUrl}${path.replace(/^\/+/, "")}`;
           <div class="step">Step 02</div>
           <h3>Clear the threshold</h3>
           <p>Your QB needs more than <span data-threshold>1.5</span> combined touchdowns — passing, rushing, and receiving all count toward the total.</p>
-          <span class="threshold-pill">1.5+ combined TDs to survive</span>
+          <span class="threshold-pill"><s class="threshold-was">1.5+</s> 2.5+ combined TDs to survive starting Week 13</span>
         </div>
         <div class="rule-card" tabindex="0">
           <div class="step">Step 03</div>
