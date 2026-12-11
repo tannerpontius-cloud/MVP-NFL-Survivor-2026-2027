@@ -35,10 +35,18 @@
       const survivedPct = pct(survived);
       const eliminatedPct = pct(eliminated);
       const pendingPct = Math.max(0, 100 - survivedPct - eliminatedPct);
-      const alive = Math.max(0, pool - eliminated);
-      const countLabel = resolved === 0
-        ? `<strong>${pool}</strong> in play — results pending`
-        : `<strong>${alive}</strong> / ${pool} alive`;
+      // In the reset week, losses still show on the bar, but nobody is
+      // knocked out — the whole pool carries into the next week.
+      const reset = S.isResetWeek(w.week);
+      const alive = reset ? pool : Math.max(0, pool - eliminated);
+      let countLabel;
+      if (resolved === 0) {
+        countLabel = `<strong>${pool}</strong> in play — results pending`;
+      } else if (reset) {
+        countLabel = `<strong>${survived}</strong> / ${pool} survived — all ${pool} back in play`;
+      } else {
+        countLabel = `<strong>${alive}</strong> / ${pool} alive`;
+      }
       // Whoever is still alive after this week becomes next week's pool.
       pool = alive;
       return `
