@@ -22,10 +22,12 @@
  */
 window.SURVIVOR_CONFIG = {
   SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxe4Ssdq_lp_0QZruZOvphHNcnlbnGFqQ7jqvWWO-L7HQcgPKbi2gZwQmnwiA4NJrg85gcZPZp406x/pub?gid=648629051&single=true&output=csv",
-// Weekly Typeform link MVPs use to submit their pick. Update this each week
+
+  // Weekly Typeform link MVPs use to submit their pick. Update this each week
   // to swap in the correct survey (byes, injuries, etc.) — nothing else needs
   // to change when you do.
   TYPEFORM_URL: "https://form.typeform.com/to/lNnCrTZ9",
+
   // The combined TD threshold QBs need to hit to survive (passing + rushing + receiving)
   TD_THRESHOLD: 1.5,
 
@@ -44,9 +46,15 @@ window.SURVIVOR_CONFIG = {
   // number minus everyone eliminated so far — set it once at kickoff. If left
   // blank, the site falls back to counting just this week's entries instead.
   TOTAL_MVPS: 569,
-    // Set to false to keep the "Still Alive" stat blank. Flip to true once
+
+  // Set to false to keep the "Still Alive" stat blank. Flip to true once
   // eliminations begin — TOTAL_MVPS above stays untouched either way.
   SHOW_REMAINING: true,
+
+  // Reset week: losses in this week do NOT count as eliminations. Used when
+  // every remaining survivor lost and everyone gets to pick again.
+  // Must match Roster K3 in the Google Sheet. Set to null when not in use.
+  RESET_WEEK: 13,
 
   // Optional: ISO datetime string for when this week's picks lock (kickoff).
   // Leave blank to hide the countdown.
