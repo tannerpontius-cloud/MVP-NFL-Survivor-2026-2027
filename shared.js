@@ -136,11 +136,20 @@ window.Survivor = (function () {
     return Array.from(used.values()).sort((a, b) => a.week - b.week);
   }
 
+  // True when this week is the RESET_WEEK in config.js — a week where losses
+  // don't knock anyone out because every remaining survivor picks again.
+  function isResetWeek(weekNumber) {
+    return cfg.RESET_WEEK != null && Number(cfg.RESET_WEEK) === Number(weekNumber);
+  }
+
   // Total eliminations recorded across every week so far — used to derive
   // "MVPs still alive" from a configured season roster size without ever
-  // needing to know who any of them are.
+  // needing to know who any of them are. Losses in the reset week are skipped.
   function cumulativeEliminated(weeksData) {
-    return weeksData.reduce((sum, w) => sum + w.entries.filter((e) => e.result === "Eliminated").length, 0);
+    return weeksData.reduce((sum, w) => {
+      if (isResetWeek(w.week)) return sum;
+      return sum + w.entries.filter((e) => e.result === "Eliminated").length;
+    }, 0);
   }
 
   // Picks the week to show as "current."
@@ -170,7 +179,7 @@ window.Survivor = (function () {
       .replace(/"/g, "&quot;");
   }
 
-  return { cfg, loadData, parseCSV, rowsToWeeks, normalizeResult, aggregatePicks, dominantResult, usedQBsForName, cumulativeEliminated, resolveCurrentWeek, escapeHTML };
+  return { cfg, loadData, parseCSV, rowsToWeeks, normalizeResult, aggregatePicks, dominantResult, usedQBsForName, isResetWeek, cumulativeEliminated, resolveCurrentWeek, escapeHTML };
 })();
 
 /**
